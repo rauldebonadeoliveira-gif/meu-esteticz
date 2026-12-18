@@ -1,0 +1,82 @@
+/* Página pública de agendamento. Feita pro celular primeiro; o bloco de tela larga fica no fim. */
+:root{
+  --fundo:#F6F2EC; --branco:#fff; --fio:#E7E0D6; --fio2:#D8CFC3; --tinta:#2B211C; --cinza:#8A7F76; --suave:#5c524a;
+  --coral:#D9623F; --coral2:#C4532F; --coral-s:#FBE6DE; --verde:#2E8B57; --verde-s:#DFF1E5; --vermelho:#D0453F; --vermelho-s:#FBE0DE; --ambar-s:#FBEFCF;
+  --serif:'Newsreader',Georgia,serif; --sans:'DM Sans',system-ui,sans-serif;
+}
+[hidden]{display:none !important}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--fundo);color:var(--tinta);font-family:var(--sans);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;min-height:100dvh}
+h1,h2,h3,p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--coral2)}
+#pagina{max-width:560px;margin:0 auto;padding:18px 16px calc(28px + env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.carrega{color:var(--cinza);text-align:center;padding:30vh 0}
+.topo{display:grid;gap:2px;padding:6px 2px 0}
+.topo small{color:var(--cinza);font-size:13px;letter-spacing:.02em}
+.topo h1{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.05;letter-spacing:-.01em}
+.passos{display:flex;gap:6px;margin-top:10px}
+.passos i{height:4px;flex:1;border-radius:4px;background:var(--fio2)}
+.passos i.feito{background:var(--coral)}
+.cartao{background:var(--branco);border:1px solid var(--fio);border-radius:14px;padding:18px 16px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.cartao h2{font-family:var(--serif);font-weight:500;font-size:25px;line-height:1.1}
+.cartao h2:focus{outline:none}
+.sub{color:var(--suave);font-size:14px}
+.estado{color:var(--tinta);font-size:15.5px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.volta{background:none;border:0;color:var(--suave);padding:0 12px 0 0;min-height:44px;font-size:15px;justify-self:start;display:inline-flex;align-items:center;gap:6px}
+.lista{display:grid;gap:8px}
+.op{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;text-align:left;background:var(--branco);border:1px solid var(--fio2);border-radius:12px;padding:14px;min-height:60px;width:100%}
+.op:hover{border-color:var(--coral2)}
+.op:focus-visible,.bt:focus-visible,.volta:focus-visible,.outro:focus-visible,.dias button:focus-visible,.horas button:focus-visible{outline:2px solid var(--coral2);outline-offset:2px}
+.op b{font-weight:600;font-size:16.5px}
+.op span{color:var(--suave);font-size:14px;grid-column:1}
+.op em{font-style:normal;font-weight:600;color:var(--suave);grid-row:1 / span 2;grid-column:2;white-space:nowrap}
+.dias{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.dias button{flex:none;width:64px;padding:9px 0 8px;border-radius:12px;border:1px solid var(--fio2);background:var(--branco);display:grid;gap:1px;justify-items:center;scroll-snap-align:start}
+.dias button small{font-size:12px;color:var(--suave);text-transform:capitalize}
+.dias button b{font-size:19px;font-weight:600;line-height:1.1}
+.dias button span{font-size:11.5px;color:var(--suave)}
+.dias button.on{background:var(--coral2);border-color:var(--coral2);color:#fff}
+.dias button.on small,.dias button.on span{color:#fff}
+.dias button[disabled]{opacity:.38;cursor:default}
+.dias .mais{width:auto;padding:0 16px;align-content:center;color:var(--coral2);font-weight:600;font-size:14px}
+.periodo{display:grid;gap:8px}
+.periodo>span{font-size:13px;color:var(--suave);font-weight:500}
+.horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+.horas button{border:1px solid var(--fio2);background:var(--branco);border-radius:10px;padding:12px 0;font-weight:600;font-size:16px}
+.horas button:hover{border-color:var(--coral2);color:var(--coral2)}
+.cp{display:grid;gap:6px}
+.cp>span{font-size:14px;color:var(--suave);font-weight:500}
+.cp input,.cp textarea{border:1px solid var(--fio2);border-radius:10px;padding:13px 12px;background:var(--branco);width:100%;font-size:16px}
+.cp textarea{min-height:76px;resize:vertical}
+.cp input:focus,.cp textarea:focus{outline:2px solid var(--coral2);outline-offset:1px;border-color:var(--coral2)}
+.bt{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border-radius:12px;border:1px solid var(--fio2);background:var(--branco);padding:14px 16px;font-weight:600;font-size:16px;text-decoration:none;color:var(--tinta)}
+.bt{min-height:48px}
+.bt.pri{background:var(--coral2);border-color:var(--coral2);color:#fff}
+.bt.pri:hover{background:#A8431F}
+.bt.perigo{color:var(--vermelho);border-color:var(--vermelho-s)}
+.bt[disabled]{opacity:.6;cursor:default}
+.resumo{background:#FAF7F2;border:1px solid var(--fio);border-radius:12px;padding:12px 14px;display:grid;gap:2px}
+.resumo b{font-size:16.5px}
+.resumo span{color:var(--suave);font-size:14.5px}
+.erro{background:var(--vermelho-s);color:#9c2b26;border-radius:10px;padding:10px 12px;font-size:14.5px}
+.aviso{background:var(--ambar-s);color:#5f3f03;border-radius:10px;padding:12px;font-size:15px;border:0;text-align:left;width:100%;display:block;font-family:inherit}
+.certo{width:56px;height:56px;border-radius:50%;background:var(--verde-s);color:var(--verde);display:grid;place-items:center}
+.certo.x{background:var(--vermelho-s);color:var(--vermelho)}
+.certo svg{width:28px;height:28px}
+.linha{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;font-size:15px}
+.linha svg{width:20px;height:20px;color:var(--cinza);margin-top:1px}
+.miudo{color:var(--suave);font-size:13px;text-align:center}
+.outro{background:none;border:0;color:var(--suave);min-height:44px;font-size:15px;text-decoration:underline;text-underline-offset:3px;justify-self:center}
+.so-robo{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.rodape{color:var(--cinza);font-size:12.5px;text-align:center}
+.resumo span{color:var(--suave)}
+
+@media(min-width:620px){
+  #pagina{padding-top:40px;gap:20px}
+  .topo h1{font-size:40px}
+  .cartao{padding:26px 24px}
+}

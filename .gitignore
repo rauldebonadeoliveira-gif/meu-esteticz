@@ -1,0 +1,15 @@
+# dependências (se um dia usar)
+node_modules/
+.next/
+
+# variáveis de ambiente (o .env.example pode subir)
+.env
+.env.*
+!.env.example
+
+# vercel
+.vercel
+
+# diversos
+.DS_Store
+*.log

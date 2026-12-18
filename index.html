@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6F2EC">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: https://*.supabase.co wss://*.supabase.co; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>estetiz</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23D9623F'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='21' fill='%23fff'%3Ee%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="abrindo"><b>estetiz</b><span>Abrindo…</span></div>
+<div id="entrar" hidden>
+  <form autocomplete="on">
+    <b class="logo">estetiz</b>
+    <p>O dia da sua clínica num lugar só.</p>
+    <label class="cp"><span>E-mail</span><input name="email" type="email" required autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false"></label>
+    <label class="cp"><span>Senha</span><span class="senha"><input name="senha" type="password" required autocomplete="current-password"><button type="button" data-ver>mostrar</button></span></label>
+    <div class="erro" role="alert"></div>
+    <button class="bt pri cheio">Entrar</button>
+    <button type="button" class="link" data-demo>Ver a demonstração sem entrar</button>
+  </form>
+</div>
+<div id="estado" hidden></div>
+<div class="app" hidden>
+  <aside id="lado"></aside>
+  <main id="tela" class="tela"></main>
+</div>
+<div id="janela" hidden></div>
+<div id="aviso" hidden></div>
+
+<script src="/api/config"></script>
+<script src="js/vendor/supabase.js"></script>
+<script src="js/dados.js"></script>
+<script src="js/nuvem.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/funil.js"></script>
+<script src="js/agenda.js"></script>
+<script src="js/pedidos.js"></script>
+<script src="js/clientes.js"></script>
+<script src="js/ficha.js"></script>
+<script src="js/conversas.js"></script>
+<script src="js/orcamentos.js"></script>
+<script src="js/financeiro.js"></script>
+<script src="js/relatorios.js"></script>
+<script src="js/inicio.js"></script>
+<script src="js/config.js"></script>
+</body>
+</html>
